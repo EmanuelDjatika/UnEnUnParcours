@@ -127,7 +127,7 @@ export default function App() {
       <main>
         {/* Administration : tout voir, sans enregistrer */}
         {cible === '/admin' && (
-          <TableauDeBord store={store} onStructures={() => aller('/admin/structures')}
+          <TableauDeBord store={store} peutInviter onStructures={() => aller('/admin/structures')}
             onEnfants={(p) => aller(p ? '/admin/prescolaire' : '/admin/enfants')} />
         )}
         {cible === '/admin/structures' && <Structures store={store} />}

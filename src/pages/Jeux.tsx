@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import type { FormEvent } from 'react';
+import type { CSSProperties, FormEvent } from 'react';
 import type { Store } from '../store/useStore';
-import type { CompetenceId, Etape, Jeu, TrancheId } from '../types';
+import type { CompetenceId, Etape, Jeu, RepereJeu, TrancheId } from '../types';
+import { DOMAINES, REPERES, libelleMois } from '../data/reperes';
 import { COMPETENCES, enLignes } from '../data/competences';
 import { TRANCHES, libelleTranche } from '../utils/age';
 import { compresserImage } from '../utils/image';
@@ -20,6 +21,13 @@ function FormulaireJeu({ tranche, onEnregistrer, onAnnuler }: { tranche: Tranche
   const [utilisation, setUtilisation] = useState('');
   const [observer, setObserver] = useState('');
   const [competences, setCompetences] = useState<CompetenceId[]>([]);
+  const [reperes, setReperes] = useState<RepereJeu[]>([]);
+  // Un clic fait passer le repère : non travaillé → en soutien → en priorité → non travaillé
+  const cycler = (id: string) => setReperes((l) => {
+    const n = l.find((x) => x.id === id)?.niveau;
+    const autres = l.filter((x) => x.id !== id);
+    return !n ? [...autres, { id, niveau: 'soutien' }] : n === 'soutien' ? [...autres, { id, niveau: 'principal' }] : autres;
+  });
   const [materiel, setMateriel] = useState('');
   const [erreur, setErreur] = useState('');
 
@@ -42,7 +50,7 @@ function FormulaireJeu({ tranche, onEnregistrer, onAnnuler }: { tranche: Tranche
       videoUrl: format === 'video' ? videoUrl.trim() : undefined,
       etapes: format === 'fabrication' ? etapesOk.map((x) => ({ ...x, texte: x.texte.trim() })) : [],
       utilisation: utilisation.trim(), observer: observer.trim(),
-      competences, materiel: enLignes(materiel),
+      competences, materiel: enLignes(materiel), reperes,
     });
   }
 
@@ -97,6 +105,31 @@ function FormulaireJeu({ tranche, onEnregistrer, onAnnuler }: { tranche: Tranche
                 style={actif ? { background: c.fond, borderColor: c.couleur, color: c.couleur } : undefined}>
                 <span className="competence-mini" style={{ color: c.couleur }}>{c.icone}</span>{c.nom}
               </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="champ"><span>Repères travaillés <small className="aide">un clic : en soutien · deux clics : en priorité</small></span>
+        <p className="reperes-aide">Choisissez honnêtement : un jeu a en général un seul but principal, et aide un peu à d'autres repères.</p>
+        <div className="reperes-choix">
+          {DOMAINES.map((d) => {
+            const liste = REPERES[tranche].filter((x) => x.domaine === d.id);
+            if (!liste.length) return null;
+            return (
+              <div key={d.id} className="reperes-domaine">
+                <strong style={{ color: d.couleur }}>{d.nom}</strong>
+                {liste.map((x) => {
+                  const n = reperes.find((y) => y.id === x.id)?.niveau;
+                  return (
+                    <button key={x.id} type="button" className={`repere-choix ${n ?? ''}`} onClick={() => cycler(x.id)}
+                      style={{ '--c': d.couleur, '--f': d.fond } as CSSProperties}>
+                      <span className="repere-choix-texte">{x.texte} <small>· {libelleMois(x.mois)}</small></span>
+                      <span className="repere-choix-niveau">{n === 'principal' ? 'Priorité' : n === 'soutien' ? 'Soutien' : '—'}</span>
+                    </button>
+                  );
+                })}
+              </div>
             );
           })}
         </div>

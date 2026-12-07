@@ -1,9 +1,10 @@
 import { useEffect } from 'react';
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import type { Jeu, TrancheId } from '../types';
 import { libelleTranche } from '../utils/age';
 import { lienYoutube } from '../utils/image';
 import { competence, enLignes } from '../data/competences';
+import { domaine, libelleMois, repere } from '../data/reperes';
 
 /** Une couleur par tranche d'âge, du plus clair (0-1 an) au plus foncé (4-5 ans) */
 export const COULEURS_AGES = ['#F2B254', '#EC9A2E', '#E07B00', '#C76A00', '#A85700'];
@@ -90,6 +91,11 @@ export function FicheJeu({ jeu, tranche, onSupprimer }: { jeu: Jeu; tranche: Tra
   const materiel = jeu.materiel ?? [];
   const etapesJeu = enLignes(jeu.utilisation);
   const aObserver = enLignes(jeu.observer);
+  // Priorité d'abord, puis soutien
+  const reperesJeu = [...(jeu.reperes ?? [])]
+    .sort((a, b) => (a.niveau === b.niveau ? 0 : a.niveau === 'principal' ? -1 : 1))
+    .map((x) => ({ r: repere(x.id), niveau: x.niveau }))
+    .filter((x): x is { r: NonNullable<typeof x.r>; niveau: typeof x.niveau } => !!x.r);
   return (
     <article className="fiche-jeu">
       <div className="fiche-pastilles">
@@ -152,6 +158,23 @@ export function FicheJeu({ jeu, tranche, onSupprimer }: { jeu: Jeu; tranche: Tra
             </section>
           )}
         </div>
+      )}
+
+      {reperesJeu.length > 0 && (
+        <section className="fiche-bloc">
+          <h3>Repères de développement travaillés</h3>
+          <ul className="fiche-reperes">
+            {reperesJeu.map(({ r, niveau }) => {
+              const d = domaine(r.domaine);
+              return (
+                <li key={r.id} className={niveau} style={{ '--c': d.couleur, '--f': d.fond } as CSSProperties}>
+                  <span className="fiche-repere-niveau">{niveau === 'principal' ? 'Priorité' : 'Soutien'}</span>
+                  <span className="fiche-repere-texte">{r.texte}<small>{d.nom} · {libelleMois(r.mois)}</small></span>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
       )}
 
       {aObserver.length > 0 && (

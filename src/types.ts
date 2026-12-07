@@ -99,6 +99,14 @@ export interface Jeu {
   competences?: CompetenceId[];
   /** Matériel pour fabriquer le jeu */
   materiel?: string[];
+  /** Repères de développement travaillés : « principal » = le but du jeu, « soutien » = travaillé en passant */
+  reperes?: RepereJeu[];
+}
+
+export interface RepereJeu {
+  /** Identifiant d'un repère (data/reperes.tsx) */
+  id: string;
+  niveau: 'principal' | 'soutien';
 }
 
 /** Domaines du développement de l'enfant travaillés par un jeu */

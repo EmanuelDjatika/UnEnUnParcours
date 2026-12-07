@@ -4,8 +4,9 @@ import type { Enfant } from '../types';
 import GraphiqueBarres from '../components/GraphiqueBarres';
 import FiltrePastille from '../components/FiltrePastille';
 import type { Barre } from '../components/GraphiqueBarres';
-import { TRANCHES, estPrescolaire, libelleTranche, trancheA } from '../utils/age';
+import { TRANCHES, estPrescolaire, libelleTranche, moisCourant, trancheA } from '../utils/age';
 import EtiquetteStructure, { LISTE_TYPES, TYPES_STRUCTURE, nomCourt, resumeTypes } from '../components/EtiquetteStructure';
+import { BlocInvitationSMS } from '../components/InvitationSMS';
 
 const SEXES = [
   { nom: 'Filles', couleur: 'var(--orange)' },
@@ -38,11 +39,13 @@ interface Props {
   onStructures?: () => void;
   /** Compte mairie : tableau limité à sa ville */
   villeFixe?: string;
+  /** Absent : pas de bouton « Inviter des parents » par SMS */
+  peutInviter?: boolean;
   /** Ouvre la liste des enfants (option : seulement ceux à orienter vers le préscolaire) */
   onEnfants: (prescolaire: boolean) => void;
 }
 
-export default function TableauDeBord({ store, onEnregistrer, onStructures, onEnfants, villeFixe }: Props) {
+export default function TableauDeBord({ store, onEnregistrer, onStructures, onEnfants, villeFixe, peutInviter }: Props) {
   const { enfants: tous, regions, localites, quartiers, structures, presences } = store.donnees;
   // Filtres du tableau de bord
   const [regionId, setRegionId] = useState('');
@@ -165,6 +168,20 @@ export default function TableauDeBord({ store, onEnregistrer, onStructures, onEn
           </span>
         </button>}
       </div>}
+      {peutInviter && (
+        <BlocInvitationSMS
+          store={store}
+          localiteDepart={localiteId || localites[0]?.id || ''}
+          mois={moisCourant()}
+          quartiersFiltres={regionId || localiteId || quartierId
+            ? new Set((quartierId
+              ? quartiers.filter((q) => q.id === quartierId)
+              : quartiers.filter((q) => (localiteId ? q.localiteId === localiteId : villesRegion.some((l) => l.id === q.localiteId)))
+            ).map((q) => q.id))
+            : undefined}
+          className="tdb-actions"
+        />
+      )}
 
       {tous.length === 0 && <p className="tdb-vide">Aucune donnée pour l'instant. Chargez la démonstration ou enregistrez un enfant.</p>}
 

@@ -285,3 +285,58 @@ export default function InvitationSMS({ store, structureFixe, localiteDepart, mo
     </div>
   );
 }
+
+interface BlocProps {
+  store: Store;
+  structureFixe?: string;
+  localiteDepart: string;
+  mois: string;
+  /** Filtre optionnel sur les quartiers affichés dans l'historique */
+  quartiersFiltres?: Set<string>;
+  className?: string;
+}
+
+/** Bouton « Inviter des parents » + historique des dernières campagnes + fenêtre d'envoi */
+export function BlocInvitationSMS({ store, structureFixe, localiteDepart, mois, quartiersFiltres, className = '' }: BlocProps) {
+  const [ouvert, setOuvert] = useState(false);
+  const { invitations, quartiers } = store.donnees;
+  const nomQuartier = (id: string) => quartiers.find((q) => q.id === id)?.nom ?? '';
+  const dernieres = invitations
+    .filter((inv) => !quartiersFiltres || inv.quartierIds.some((id) => quartiersFiltres.has(id)))
+    .slice(-3)
+    .reverse();
+
+  return (
+    <>
+      <div className={`inv-entete non-imprime ${className}`.trim()}>
+        <button className="tdb-cta" onClick={() => setOuvert(true)}>
+          <span className="tdb-cta-plus" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H9l-4.5 3.5V17.5H4A1.5 1.5 0 0 1 2.5 16V7A1.5 1.5 0 0 1 4 5.5z" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinejoin="round" /><path d="M7 10h10M7 13h6" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" /></svg>
+          </span>
+          <span>
+            <strong>Inviter des parents</strong>
+            <small>Par SMS, selon l'âge et le quartier</small>
+          </span>
+        </button>
+        {dernieres.length > 0 && (
+          <section className="inv-historique">
+            <h3>Dernières invitations</h3>
+            <ul>
+              {dernieres.map((inv) => (
+                <li key={inv.id}>
+                  <strong>{inv.enfantIds.length} SMS</strong>
+                  <span className="tdb-detail">
+                    envoyés le {new Date(inv.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}
+                    {' · '}{inv.tranches.length === TRANCHES.length ? 'tous âges' : inv.tranches.map(libelleTranche).join(', ')}
+                    {' · '}{inv.quartierIds.map(nomQuartier).join(', ')}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
+      {ouvert && <InvitationSMS store={store} structureFixe={structureFixe} localiteDepart={localiteDepart} mois={mois} onFermer={() => setOuvert(false)} />}
+    </>
+  );
+}

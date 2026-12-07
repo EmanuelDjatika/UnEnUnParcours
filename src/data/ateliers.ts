@@ -25,6 +25,13 @@ export const JEUX_PAR_DEFAUT: { tranche: TrancheId; jeu: Jeu }[] = [
         'Il prend plaisir à recommencer',
       ].join('\n'),
       competences: ['motricite_fine', 'patience', 'coordination'],
+      // Le but du jeu : faire entrer un objet dans un contenant. Le reste est travaillé en passant.
+      reperes: [
+        { id: '12m-contenant', niveau: 'principal' },
+        { id: '12m-cache', niveau: 'soutien' },
+        { id: '12m-jeux', niveau: 'soutien' },
+        { id: '15m-consigne', niveau: 'soutien' },
+      ],
       materiel: [
         'Une boîte en carton',
         'Une balle légère (papier froissé, chaussette roulée…)',

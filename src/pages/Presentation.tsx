@@ -1,15 +1,25 @@
 import { useEffect, useState } from 'react';
+import type React from 'react';
 import { LogoComplet } from '../components/LogoEnfant';
 import NavVitrine, { allerA } from '../components/NavVitrine';
 import { IconeStructure } from '../components/EtiquetteStructure';
 import JeuxPublics from '../components/JeuxPublics';
+import Picto from '../components/Picto';
 import type { Store } from '../store/useStore';
 
 /** Les trois étapes du parcours, de la naissance à l'atelier */
 const ETAPES = [
-  { num: '1', titre: 'La mairie enregistre la naissance', texte: "Avec l'accord du parent, l'enfant est inscrit dès sa naissance, dans son quartier." },
-  { num: '2', titre: 'La structure du quartier est prévenue', texte: "Crèche, école préscolaire ou centre social : elle reçoit la fiche et appelle la famille." },
-  { num: '3', titre: "L'enfant joue et grandit", texte: "Chaque mois, parents et enfants fabriquent ensemble des jeux adaptés à son âge." },
+  { num: '1', picto: 'maison', titre: 'Inscription à la mairie', texte: 'Dès la naissance, avec accord du parent.' },
+  { num: '2', picto: 'son', titre: 'Invitation par la structure', texte: 'La crèche ou le centre appelle la famille.' },
+  { num: '3', picto: 'cubes', titre: 'Ateliers de jeux par âge', texte: 'Chaque mois, on fabrique et on joue.' },
+];
+
+/** Les quatre postures de l'adulte autour du jeu */
+const INTERVENTIONS = [
+  { picto: 'main', titre: 'Faire faire', texte: 'Montrer le geste pas à pas.', couleur: '#E07B00', fond: '#FDF4E7' },
+  { picto: 'groupe', titre: 'Faire avec', texte: 'Jouer ensemble, à sa hauteur.', couleur: '#2E86DE', fond: '#E6F1FC' },
+  { picto: 'boite', titre: 'Donner à faire', texte: 'Proposer le jeu adapté.', couleur: '#7B5CD6', fond: '#ECE6FA' },
+  { picto: 'soleil', titre: 'Laisser faire', texte: 'Observer et laisser explorer.', couleur: '#2E9E4F', fond: '#E0F3E6' },
 ];
 
 /** Jeux réellement fabriqués en carton recyclé (photos dans /public/jouets) */
@@ -84,7 +94,7 @@ export default function Presentation({ store, onEntrer, connecte }: { store: Sto
         <div className="vt-transfo-texte">
           <span className="vt-surtitre">Fait maison</span>
           <h2>Les cartons deviennent des jeux.</h2>
-          <p>Une boîte, un peu de colle, une image : en atelier, chaque famille fabrique les jeux qui éveillent son enfant.</p>
+          <p>Une boîte, un peu de colle : chaque famille fabrique ses jeux en atelier.</p>
         </div>
         <div className="vt-duo">
           <figure className="vt-arche vt-arche-cartons">
@@ -102,13 +112,23 @@ export default function Presentation({ store, onEntrer, connecte }: { store: Sto
 
       {/* Le constat et la réponse */}
       <section className="vt-section vt-intro" id="pourquoi">
-        <span className="vt-surtitre">Pourquoi</span>
-        <h2>Jouer, c'est apprendre.</h2>
-        <p>
-          Les premières années comptent plus que toutes les autres. Mais les jouets coûtent cher.
-          Avec des cartons, des bouteilles et des bouchons, les familles fabriquent elles-mêmes
-          des jeux qui éveillent les sens, le langage et la curiosité de leur enfant.
-        </p>
+        <div className="vt-intro-grille">
+          <div className="vt-intro-texte">
+            <span className="vt-surtitre">Pourquoi</span>
+            <h2>Jouer, c'est apprendre.</h2>
+            <p>Avec des cartons, bouteilles et bouchons, chaque famille crée des jeux d'éveil à coût nul.</p>
+            <div className="vt-intro-badges">
+              <span><Picto nom="oeil" taille={18} />Sens</span>
+              <span><Picto nom="bulle" taille={18} />Langage</span>
+              <span><Picto nom="loupe" taille={18} />Curiosité</span>
+            </div>
+          </div>
+          <div className="vt-intro-mosaique" aria-hidden="true">
+            <img src="/jouets/puzzle-animaux.jpg" alt="" />
+            <img src="/jouets/tri-couleurs.jpg" alt="" />
+            <img src="/jouets/carton-perfore.jpg" alt="" />
+          </div>
+        </div>
       </section>
 
       {/* Le parcours */}
@@ -118,7 +138,10 @@ export default function Presentation({ store, onEntrer, connecte }: { store: Sto
         <ol className="vt-etapes">
           {ETAPES.map((e) => (
             <li key={e.num}>
-              <span className="vt-num">{e.num}</span>
+              <div className="vt-etape-tete">
+                <span className="vt-num">{e.num}</span>
+                <span className="vt-etape-icone" aria-hidden="true"><Picto nom={e.picto} taille={24} /></span>
+              </div>
               <h3>{e.titre}</h3>
               <p>{e.texte}</p>
             </li>
@@ -132,7 +155,7 @@ export default function Presentation({ store, onEntrer, connecte }: { store: Sto
         <div>
           <span className="vt-surtitre">Où</span>
           <h2>Des ateliers près de chez soi</h2>
-          <p>Chaque quartier est couvert par une structure qui organise un atelier par mois, par classe d'âge.</p>
+          <p>Un atelier par mois et par âge, dans votre quartier.</p>
           <ul className="vt-types">
             <li><IconeStructure type="creche" taille={20} couleur="#E07B00" /> Crèches</li>
             <li><IconeStructure type="ecole_prescolaire" taille={20} couleur="#2E86DE" /> Écoles préscolaires</li>
@@ -144,6 +167,21 @@ export default function Presentation({ store, onEntrer, connecte }: { store: Sto
 
       {/* Les jeux, par âge, débloqués par un court formulaire */}
       <JeuxPublics store={store} />
+
+      {/* Conclusion : les quatre interventions des adultes */}
+      <section className="vt-section vt-conclusion" id="interventions">
+        <span className="vt-surtitre">Conclusion</span>
+        <h2>Le jeu et les quatre interventions des adultes</h2>
+        <div className="vt-interventions">
+          {INTERVENTIONS.map((item) => (
+            <article key={item.titre} className="vt-intervention" style={{ '--c': item.couleur, '--f': item.fond } as React.CSSProperties}>
+              <span className="vt-intervention-icone" aria-hidden="true"><Picto nom={item.picto} taille={26} /></span>
+              <h3>{item.titre}</h3>
+              <p>{item.texte}</p>
+            </article>
+          ))}
+        </div>
+      </section>
 
       {/* Appel final */}
       <section className="vt-fin">
