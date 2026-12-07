@@ -16,7 +16,7 @@ const ETAPES = [
 
 /** Les quatre postures de l'adulte autour du jeu */
 const INTERVENTIONS = [
-  { picto: 'main', titre: 'Faire faire', texte: 'Montrer le geste pas à pas.', couleur: '#E07B00', fond: '#FDF4E7' },
+  { picto: 'main', titre: 'Faire faire', texte: 'Montrer le geste pas à pas.', couleur: '#1CABE2', fond: '#E6F6FC' },
   { picto: 'groupe', titre: 'Faire avec', texte: 'Jouer ensemble, à sa hauteur.', couleur: '#2E86DE', fond: '#E6F1FC' },
   { picto: 'boite', titre: 'Donner à faire', texte: 'Proposer le jeu adapté.', couleur: '#7B5CD6', fond: '#ECE6FA' },
   { picto: 'soleil', titre: 'Laisser faire', texte: 'Observer et laisser explorer.', couleur: '#2E9E4F', fond: '#E0F3E6' },
@@ -157,7 +157,7 @@ export default function Presentation({ store, onEntrer, connecte }: { store: Sto
           <h2>Des ateliers près de chez soi</h2>
           <p>Un atelier par mois et par âge, dans votre quartier.</p>
           <ul className="vt-types">
-            <li><IconeStructure type="creche" taille={20} couleur="#E07B00" /> Crèches</li>
+            <li><IconeStructure type="creche" taille={20} couleur="#1CABE2" /> Crèches</li>
             <li><IconeStructure type="ecole_prescolaire" taille={20} couleur="#2E86DE" /> Écoles préscolaires</li>
             <li><IconeStructure type="centre_social" taille={20} couleur="#2E9E4F" /> Centres sociaux</li>
           </ul>

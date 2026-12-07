@@ -7,7 +7,7 @@ import { competence, enLignes } from '../data/competences';
 import { domaine, libelleMois, repere } from '../data/reperes';
 
 /** Une couleur par tranche d'âge, du plus clair (0-1 an) au plus foncé (4-5 ans) */
-export const COULEURS_AGES = ['#F2B254', '#EC9A2E', '#E07B00', '#C76A00', '#A85700'];
+export const COULEURS_AGES = ['#7CD4F4', '#4EC2EC', '#1CABE2', '#138EC2', '#0B6F99'];
 
 export const compteJeux = (n: number) => (n ? `${n} jeu${n > 1 ? 'x' : ''}` : 'Aucun jeu pour le moment');
 

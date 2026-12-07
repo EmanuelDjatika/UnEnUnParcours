@@ -1,21 +1,21 @@
 /* Styles globaux — « Un enfant, un parcours d'éveil » */
 
 :root {
-  --creme: #FDF7EB;
-  --orange: #E07B00;
-  --orange-clair: #FCE9CF;
+  --creme: #F4FAFD;
+  --orange: #1CABE2;
+  --orange-clair: #E6F6FC;
   --vert: #2E9E4F;
   --vert-clair: #DDF2E3;
-  --bleu: #2E86DE;
+  --bleu: #0058AB;
   --bleu-clair: #DCEBFA;
   --violet: #8E44AD;
   --violet-clair: #EFE1F5;
   --rouge: #C0392B;
   --rouge-clair: #F8DEDB;
-  --texte: #1E2A4A;
-  --texte-doux: #5A6482;
+  --texte: #1C2B4B;
+  --texte-doux: #546482;
   --blanc: #FFFFFF;
-  --trait: #EADFCB;
+  --trait: #CFE8F5;
   --ombre: 0 2px 10px rgba(30, 42, 74, 0.07);
   --rayon: 18px;
   --police: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
@@ -301,10 +301,10 @@ legend { font-weight: 800; color: var(--orange); margin-bottom: 8px; padding: 0;
   font: inherit; color: #fff; cursor: pointer; border: none;
   padding: 22px 26px; border-radius: 22px;
   background: var(--orange);
-  box-shadow: 0 10px 30px rgba(224, 123, 0, 0.32);
+  box-shadow: 0 10px 30px rgba(28, 171, 226, 0.32);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-.tdb-cta:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(224, 123, 0, 0.4); }
+.tdb-cta:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(28, 171, 226, 0.4); }
 .tdb-cta:active { transform: scale(0.99); }
 .tdb-cta:focus-visible { outline: 3px solid var(--texte); outline-offset: 3px; }
 .tdb-cta strong { display: block; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; }
@@ -374,7 +374,7 @@ body:has(.app.fond-blanc) { background: #fff; }
 .fond-blanc .champ input, .fond-blanc .champ select, .fond-blanc .champ textarea,
 .fond-blanc .pastille { background: #fff; border: 1px solid #D9D9DE; }
 .fond-blanc .pastille.actif { border-color: var(--orange); background: #fff; }
-.fond-blanc .champ input:focus, .fond-blanc .champ select:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(224, 123, 0, 0.15); }
+.fond-blanc .champ input:focus, .fond-blanc .champ select:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(28, 171, 226, 0.15); }
 .fond-blanc .compteur { background: #F5F5F7; }
 
 /* ===== Crèches et ateliers — même style sobre ===== */
@@ -432,7 +432,7 @@ body:has(.app.fond-blanc) { background: #fff; }
   min-height: 360px; margin: 20px 0 8px;
   border-radius: 28px;
   background: linear-gradient(135deg, #FFF4E2 0%, #FDE3BF 100%);
-  box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 18px 48px rgba(224, 123, 0, 0.14);
+  box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 18px 48px rgba(28, 171, 226, 0.14);
 }
 .hero-texte { position: relative; z-index: 1; padding: 44px 0 44px 48px; }
 .hero-etiquette {
@@ -537,7 +537,7 @@ button.tdb-tuile:hover .tdb-fleche { color: var(--orange); transform: translateX
 .cx-espace { display: inline-block; margin-bottom: 8px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--orange); }
 .cx-form, .cx-espaces { display: flex; flex-direction: column; gap: 14px; }
 .cx-form .champ input { background: #F5F5F7; border: 1.5px solid transparent; }
-.cx-form .champ input:focus { background: #fff; border-color: var(--orange); box-shadow: 0 0 0 3px rgba(224, 123, 0, 0.15); }
+.cx-form .champ input:focus { background: #fff; border-color: var(--orange); box-shadow: 0 0 0 3px rgba(28, 171, 226, 0.15); }
 .cx-form .message { margin: 0; }
 .cx-form .btn-large { margin-top: 6px; }
 .cx-retour { align-self: center; font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--tdb-gris); background: none; border: none; cursor: pointer; padding: 4px; }
@@ -618,7 +618,7 @@ button.tdb-tuile:disabled { cursor: default; transform: none; }
   transition: background 0.15s, transform 0.15s;
 }
 .jeux-carte:hover { background: #EEEEF1; transform: translateY(-1px); }
-.jeux-carte:focus-visible { outline: 3px solid rgba(224, 123, 0, 0.35); outline-offset: 2px; }
+.jeux-carte:focus-visible { outline: 3px solid rgba(28, 171, 226, 0.35); outline-offset: 2px; }
 .jeux-tete { display: flex; align-items: center; gap: 14px; }
 .jeux-tete-texte { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
 .jeux-titre, .jeux-tete h2 { margin: 0; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.015em; }
@@ -632,8 +632,8 @@ button.tdb-tuile:disabled { cursor: default; transform: none; }
   background: #fff; border: 1px solid #ECECEF; border-radius: 18px;
   transition: box-shadow 0.15s, transform 0.15s, border-color 0.15s;
 }
-.jeu-carte:hover { transform: translateY(-2px); border-color: #E5D3BA; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08); }
-.jeu-carte:focus-visible { outline: 3px solid rgba(224, 123, 0, 0.35); outline-offset: 2px; }
+.jeu-carte:hover { transform: translateY(-2px); border-color: #C9E8F5; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08); }
+.jeu-carte:focus-visible { outline: 3px solid rgba(28, 171, 226, 0.35); outline-offset: 2px; }
 .jeu-vignette { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; overflow: hidden; }
 .jeu-vignette img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .jeu-vignette-initiale { font-size: 2.6rem; font-weight: 700; color: rgba(255, 255, 255, 0.9); }
@@ -658,7 +658,7 @@ button.tdb-tuile:disabled { cursor: default; transform: none; }
 .jeux-puce { width: 8px; height: 8px; border-radius: 50%; flex: none; }
 .jeux-ajout { display: flex; gap: 8px; }
 .jeux-ajout input { flex: 1; min-width: 0; font: inherit; padding: 10px 12px; border: 1px solid #D9D9DE; border-radius: 12px; background: #fff; }
-.jeux-ajout input:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 3px rgba(224, 123, 0, 0.15); }
+.jeux-ajout input:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 3px rgba(28, 171, 226, 0.15); }
 .jeux-ajout button { font: inherit; font-weight: 600; color: #fff; background: var(--orange); border: none; border-radius: 12px; padding: 0 16px; cursor: pointer; }
 .jeux-ajout button:disabled { opacity: 0.4; cursor: not-allowed; }
 @media (max-width: 720px) {
@@ -679,7 +679,7 @@ button.tdb-tuile:disabled { cursor: default; transform: none; }
 .jeux-liste li:hover { background: #FAFAFA; }
 .jeux-ajouter {
   font: inherit; font-weight: 600; color: var(--orange); cursor: pointer;
-  background: #fff; border: 1.5px dashed #E5D3BA; border-radius: 12px; padding: 12px;
+  background: #fff; border: 1.5px dashed #C9E8F5; border-radius: 12px; padding: 12px;
 }
 .jeux-ajouter:hover { background: var(--orange-clair); }
 
@@ -976,7 +976,7 @@ button.tdb-tuile:disabled { cursor: default; transform: none; }
 .vt-hero {
   position: relative; display: flex; align-items: center; overflow: hidden;
   min-height: min(78vh, 700px); padding: clamp(32px, 6vw, 96px);
-  background: linear-gradient(120deg, #FFF9EF 0%, #FCEBD2 100%); border-radius: 36px;
+  background: linear-gradient(120deg, #F2FAFE 0%, #DCF2FC 100%); border-radius: 36px;
 }
 .vt-hero-image {
   position: absolute; top: 0; right: 0; bottom: 0; width: 55%; height: 100%;
@@ -1119,7 +1119,7 @@ button.tdb-tuile:disabled { cursor: default; transform: none; }
 .inv-champ select, .inv-champ input, .inv-bloc textarea {
   font: inherit; color: var(--texte); background: #fff; border: 1px solid #D9D9DE; border-radius: 12px; padding: 10px 12px;
 }
-.inv-champ select:focus, .inv-champ input:focus, .inv-bloc textarea:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 3px rgba(224, 123, 0, 0.15); }
+.inv-champ select:focus, .inv-champ input:focus, .inv-bloc textarea:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 3px rgba(28, 171, 226, 0.15); }
 .inv-bloc textarea { resize: vertical; line-height: 1.5; }
 .inv-ligne { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; }
 .inv-puces { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -1241,7 +1241,7 @@ button.tdb-tuile:disabled { cursor: default; transform: none; }
 .fiche-observer { background: var(--orange-clair); border-radius: 18px; padding: 18px 18px 8px; }
 .fiche-observer-icone { width: 26px; height: 26px; border-radius: 50%; background: #fff; color: var(--orange); display: grid; place-items: center; }
 .fiche-observer ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 0 18px; }
-.fiche-observer li { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-top: 1px solid rgba(224, 123, 0, 0.15); line-height: 1.4; }
+.fiche-observer li { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-top: 1px solid rgba(28, 171, 226, 0.15); line-height: 1.4; }
 .fiche-coche { flex: none; color: var(--orange); }
 /* Formulaire : choix des capacités */
 .aide { font-weight: 500; font-size: 0.8rem; color: var(--tdb-gris); margin-left: 6px; }
@@ -1273,7 +1273,7 @@ button.tdb-tuile:disabled { cursor: default; transform: none; }
 /* Trait du parcours, qui relie les illustrations */
 .vt-ages::before {
   content: ''; position: absolute; left: 10%; right: 10%; top: 62px; height: 0;
-  border-top: 2px dashed #E5D3BA; z-index: 0;
+  border-top: 2px dashed #C9E8F5; z-index: 0;
 }
 .vt-age-onglet {
   position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px;
@@ -1296,7 +1296,7 @@ button.tdb-tuile:disabled { cursor: default; transform: none; }
 .vt-age-onglet.vide .vt-age-compte { color: var(--tdb-gris); background: rgba(30, 42, 74, 0.06); }
 .vt-age-onglet.vide .illu-age { filter: saturate(0.55); opacity: 0.85; }
 .vt-age-onglet:hover .vt-age-image { transform: translateY(-3px); }
-.vt-age-onglet.actif { background: #fff; border-color: var(--orange); box-shadow: 0 14px 30px -16px rgba(224, 123, 0, 0.45); }
+.vt-age-onglet.actif { background: #fff; border-color: var(--orange); box-shadow: 0 14px 30px -16px rgba(28, 171, 226, 0.45); }
 .vt-age-onglet.actif .vt-age-image { transform: scale(1.06); box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--orange); }
 .vt-age-onglet.actif .illu-age { filter: none; opacity: 1; }
 /* Petite flèche sous l'âge choisi, vers ses jeux */
@@ -1304,7 +1304,7 @@ button.tdb-tuile:disabled { cursor: default; transform: none; }
   content: ''; position: absolute; bottom: -9px; left: 50%; width: 16px; height: 16px; transform: translateX(-50%) rotate(45deg);
   background: #fff; border-right: 1.5px solid var(--orange); border-bottom: 1.5px solid var(--orange); border-radius: 0 0 4px 0;
 }
-.vt-age-onglet:focus-visible { outline: 3px solid rgba(224, 123, 0, 0.35); outline-offset: 2px; }
+.vt-age-onglet:focus-visible { outline: 3px solid rgba(28, 171, 226, 0.35); outline-offset: 2px; }
 .vt-jeux-panneau { margin-top: 18px; background: #fff; border-radius: 28px; padding: clamp(18px, 3vw, 32px); }
 @media (max-width: 900px) {
   /* Sur petit écran : le parcours défile de côté */
@@ -1393,7 +1393,7 @@ button.tdb-tuile:disabled { cursor: default; transform: none; }
 }
 .rp-tuile:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -14px rgba(30, 42, 74, 0.45); }
 .rp-tuile.actif { border-color: var(--c); }
-.rp-tuile:focus-visible { outline: 3px solid rgba(224, 123, 0, 0.35); outline-offset: 2px; }
+.rp-tuile:focus-visible { outline: 3px solid rgba(28, 171, 226, 0.35); outline-offset: 2px; }
 .rp-tuile-icone { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; color: var(--c); background: var(--f); }
 .rp-tuile.principal .rp-tuile-icone { background: var(--c); color: #fff; box-shadow: 0 0 0 4px #fff, 0 0 0 6px var(--c); }
 .rp-tuile.soutien .rp-tuile-icone { background: #fff; box-shadow: inset 0 0 0 2.5px var(--c); }

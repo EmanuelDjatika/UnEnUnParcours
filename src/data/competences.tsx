@@ -16,7 +16,7 @@ const trait = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLi
 export const COMPETENCES: Competence[] = [
   {
     id: 'motricite_fine', nom: 'Motricité', description: 'Saisir, pincer, lâcher avec les doigts',
-    couleur: '#C76A00', fond: '#FCE9CF',
+    couleur: '#1CABE2', fond: '#E6F6FC',
     icone: <svg viewBox="0 0 24 24"><path {...trait} d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11m0-1V4.5a1.5 1.5 0 0 1 3 0V11m0-5.5a1.5 1.5 0 0 1 3 0V12m0-3.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.5a6 6 0 0 1-4.6-2.2L4.3 15.6a1.6 1.6 0 0 1 2.4-2.1L8 15" /></svg>,
   },
   {

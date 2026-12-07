@@ -239,7 +239,7 @@ export interface Stimulation {
 const s = (titre: string, detail: string, picto: string, couleur: string, fond: string): Stimulation =>
   ({ titre, detail, picto, couleur, fond });
 
-const C_ORANGE = ['#E07B00', '#FDF4E7'] as const;
+const C_ORANGE = ['#1CABE2', '#E6F6FC'] as const;
 const C_VIOLET = ['#7B5CD6', '#ECE6FA'] as const;
 const C_BLEU = ['#2E86DE', '#E6F1FC'] as const;
 const C_VERT = ['#2E9E4F', '#E0F3E6'] as const;
