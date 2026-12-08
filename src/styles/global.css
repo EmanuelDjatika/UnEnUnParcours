@@ -1858,3 +1858,99 @@ body:has(.vitrine) { overflow-x: clip; }
   .vitrine .rp-stim-carte + .rp-stim-carte { padding-left: 0; border-left: none; }
   .vitrine .rp-gestes li + li { border-left: none; border-top: 1px solid rgba(255, 255, 255, 0.14); }
 }
+
+/* =====================================================================
+   Application : même esprit éditorial que la page de présentation
+   (angles droits, filets fins, pas d'ombres) — sans police d'affiche
+   ===================================================================== */
+.shell {
+  --vert-nuit: #0B2E17;
+  --vert-profond: #0F4A24;
+  --filet: #E6E1DA;
+  --fond-app: #FAF8F5;
+  background: var(--fond-app);
+}
+body:has(.shell) { background: #FAF8F5; }
+
+/* Barre latérale vert nuit */
+.shell .sb { background: var(--vert-nuit); border-right: none; }
+.shell .sb-marque { border-bottom-color: rgba(255, 255, 255, 0.12); color: #fff; }
+.shell .sb-marque small { color: rgba(255, 255, 255, 0.6); }
+.shell .sb-marque .logo-icone { background: #fff; border-radius: 4px; padding: 3px; }
+.shell .sb-section { color: rgba(255, 255, 255, 0.45); }
+.shell .sb-nav button { border-radius: 0; color: rgba(255, 255, 255, 0.72); font-weight: 500; }
+.shell .sb-nav button svg { color: rgba(255, 255, 255, 0.5); }
+.shell .sb-nav button:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
+.shell .sb-nav button.actif { background: rgba(255, 255, 255, 0.1); color: #fff; }
+.shell .sb-nav button.actif svg { color: #FF8A70; }
+.shell .sb-nav button.actif::before { left: 0; top: 0; bottom: 0; border-radius: 0; background: var(--orange); }
+.shell .sb-compte { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.12); border-radius: 4px; }
+.shell .sb-avatar { border-radius: 4px; background: var(--orange); font-weight: 600; }
+.shell .sb-nom strong { color: #fff; font-weight: 600; }
+.shell .sb-nom small { color: rgba(255, 255, 255, 0.55); }
+.shell .sb-deco { color: rgba(255, 255, 255, 0.65); border-radius: 4px; }
+.shell .sb-deco:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+
+/* Barre du haut : filet fin, titre moins gras */
+.shell .tb { background: rgba(250, 248, 245, 0.92); border-bottom: 1px solid var(--filet); }
+.shell .tb-titre { font-weight: 600; letter-spacing: -0.02em; }
+.shell .tb-action { border-radius: 4px; box-shadow: none; font-weight: 600; }
+.shell .tb-action:hover { transform: none; box-shadow: none; background: #C9280A; }
+.shell-contenu { padding-top: 28px; }
+
+/* Cartes : angles droits, filet fin, aucune ombre */
+.shell .carte,
+.shell .tdb-tuile, .shell .tdb-carte, .shell .tdb .graphique,
+.shell .creches .tdb-tuile, .shell .creches .tdb-carte, .shell .creches .tri,
+.shell .tri, .shell .kpi-age {
+  border-radius: 4px; box-shadow: none; border: 1px solid var(--filet); background: #fff;
+}
+.shell .tdb-tuile:hover { transform: none; box-shadow: none; border-color: #CFC7BC; }
+button.tdb-tuile:active { transform: none; }
+
+/* Tuiles de chiffres : trait de couleur en haut, chiffres en graisse moyenne */
+.shell .tdb-tuile { border-top: 3px solid var(--orange); }
+.shell .tdb-tuiles .tdb-tuile:nth-child(2) { border-top-color: var(--vert-profond); }
+.shell .tdb-tuiles .tdb-tuile:nth-child(3) { border-top-color: #D99A00; }
+.shell .tdb-tuiles .tdb-tuile:nth-child(4) { border-top-color: var(--texte); }
+.shell .tdb-icone { border-radius: 4px; }
+.shell .tdb-tuile strong { font-weight: 600; letter-spacing: -0.03em; }
+.shell .tdb-libelle { font-weight: 500; }
+.shell .tdb-carte-tete h3, .shell .tdb .graphique figcaption, .shell .kpi-titre { font-weight: 600; }
+.shell .kpi-age-valeur, .shell .anneau-valeur { font-weight: 600; }
+.shell .tdb-anneau strong { font-weight: 500; }
+
+/* Graphiques : barres à angles droits */
+.shell .colonne-piste, .shell .colonne-barre, .shell .entonnoir-piste, .shell .entonnoir-barre { border-radius: 2px; }
+.shell .vt-points i, .shell .legende i { border-radius: 1px; }
+
+/* Filtres, boutons, champs : rectangles */
+.shell .filtre-pastille, .shell .tri-pastilles > *, .shell .tri-effacer,
+.shell .btn, .shell .champ input, .shell .champ select, .shell .champ textarea, .shell .pastille,
+.shell .tdb-cta, .shell .etiquette-structure { border-radius: 4px !important; }
+.shell .btn { font-weight: 600; box-shadow: none !important; }
+.shell .btn-principal:hover:not(:disabled) { background: #C9280A; filter: none; }
+
+/* Bandeau illustré des structures : angles droits, voile vert nuit, texte blanc */
+.shell .hero { border-radius: 0; border: none; background: var(--vert-nuit); }
+.shell .hero-image { -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 40%); mask-image: linear-gradient(90deg, transparent 0%, #000 40%); }
+.shell .hero h1, .shell .hero h2 { color: #fff; font-weight: 700; }
+.shell .hero p { color: #FF9C82; font-weight: 500; }
+.shell .hero-etiquette { border-radius: 4px; background: rgba(255, 255, 255, 0.12); color: #fff; }
+
+/* Graisses générales plus légères dans l'application */
+.shell h2, .shell h3 { font-weight: 600; }
+.shell .formulaire h2 { font-weight: 600; }
+/* Derniers éléments arrondis ou trop gras de l'espace structure */
+.shell .hero h1, .shell .hero h2, .shell .hero-creche h2 { font-weight: 600; letter-spacing: -0.03em; }
+.shell .hero-etiquette { font-weight: 600; }
+.shell .tdb-cta { border-radius: 4px; box-shadow: none !important; }
+.shell .tdb-cta strong { font-weight: 600; }
+.shell .tdb-cta-plus { border-radius: 4px; }
+.shell .transmis { border-radius: 4px; box-shadow: none; border: 1px solid #F6D0C4; }
+.shell .transmis li, .shell .transmis > div, .shell .transmis ul > * { border-radius: 2px; }
+.shell .badge-nouveau { border-radius: 2px; }
+.shell .tdb-tuile { border-top-width: 3px; }
+.shell .creches .tdb-tuiles .tdb-tuile:first-child { border-top-color: var(--orange); }
+.shell .inv-historique, .shell .inv-historique * { border-radius: 2px; }
+.shell .fenetre { border-radius: 4px; }
