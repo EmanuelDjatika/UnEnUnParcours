@@ -12,7 +12,7 @@ import { BlocInvitationSMS } from '../components/InvitationSMS';
 
 
 /** Dégradé bleu UNICEF : plus l'enfant grandit, plus la teinte est profonde */
-const COULEURS_AGES = ['#7CD4F4', '#4EC2EC', '#1CABE2', '#138EC2', '#0B6F99'];
+const COULEURS_AGES = ['#FF8A70', '#FF5A36', '#E8320F', '#C9280A', '#A11F07'];
 
 /** Décale un mois « AAAA-MM » de n mois */
 function decaler(mois: string, n: number): string {
@@ -210,7 +210,7 @@ export default function Structures({ store, structureFixe }: { store: Store; str
                     <div key={t} className="colonne">
                       <span className="colonne-total">{v}/{l.length}</span>
                       <div className="colonne-piste">
-                        <div className="colonne-barre" style={{ height: `${(l.length / maxGroupe) * 100}%`, background: 'rgba(28,171,226,.18)' }}>
+                        <div className="colonne-barre" style={{ height: `${(l.length / maxGroupe) * 100}%`, background: 'rgba(232, 50, 15,.18)' }}>
                           <div style={{ flex: l.length - v }} />
                           <div style={{ flex: v, background: 'var(--orange)' }} />
                         </div>

@@ -2,9 +2,9 @@ import type { Structure, TypeStructure } from '../types';
 
 /** Libellés et couleurs des trois types de structures */
 export const TYPES_STRUCTURE: Record<TypeStructure, { libelle: string; pluriel: string; court: string; couleur: string }> = {
-  creche: { libelle: 'Crèche', pluriel: 'crèches', court: 'crèche', couleur: '#1CABE2' },
-  ecole_prescolaire: { libelle: 'École préscolaire', pluriel: 'écoles', court: 'école', couleur: '#2E86DE' },
-  centre_social: { libelle: 'Centre social', pluriel: 'centres sociaux', court: 'centre social', couleur: '#2E9E4F' },
+  creche: { libelle: 'Crèche', pluriel: 'crèches', court: 'crèche', couleur: '#E8320F' },
+  ecole_prescolaire: { libelle: 'École préscolaire', pluriel: 'écoles', court: 'école', couleur: '#0A7A22' },
+  centre_social: { libelle: 'Centre social', pluriel: 'centres sociaux', court: 'centre social', couleur: '#0A7A22' },
 };
 
 export const LISTE_TYPES = Object.keys(TYPES_STRUCTURE) as TypeStructure[];

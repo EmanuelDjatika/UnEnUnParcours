@@ -16,20 +16,18 @@ const ETAPES = [
 
 /** Les quatre postures de l'adulte autour du jeu */
 const INTERVENTIONS = [
-  { picto: 'main', titre: 'Faire faire', texte: 'Montrer le geste pas à pas.', couleur: '#1CABE2', fond: '#E6F6FC' },
-  { picto: 'groupe', titre: 'Faire avec', texte: 'Jouer ensemble, à sa hauteur.', couleur: '#2E86DE', fond: '#E6F1FC' },
+  { picto: 'main', titre: 'Faire faire', texte: 'Montrer le geste pas à pas.', couleur: '#E8320F', fond: '#FDE8E3' },
+  { picto: 'groupe', titre: 'Faire avec', texte: 'Jouer ensemble, à sa hauteur.', couleur: '#0A7A22', fond: '#E0F2E4' },
   { picto: 'boite', titre: 'Donner à faire', texte: 'Proposer le jeu adapté.', couleur: '#7B5CD6', fond: '#ECE6FA' },
-  { picto: 'soleil', titre: 'Laisser faire', texte: 'Observer et laisser explorer.', couleur: '#2E9E4F', fond: '#E0F3E6' },
+  { picto: 'soleil', titre: 'Laisser faire', texte: 'Observer et laisser explorer.', couleur: '#0A7A22', fond: '#E0F3E6' },
 ];
 
 /** Jeux réellement fabriqués en carton recyclé (photos dans /public/jouets) */
 const JOUETS = [
   // portrait : photo en hauteur, affichée plus étroite pour tenir sous l'arche
-  { image: '/jouets/labyrinthe.jpg', nom: 'Le labyrinthe' },
-  { image: '/jouets/tour-des-nombres.jpg', nom: 'La tour des nombres', portrait: true },
-  { image: '/jouets/boite-a-compter.jpg', nom: 'La boîte à compter' },
-  { image: '/jouets/puzzle-animaux.jpg', nom: 'Le puzzle des animaux' },
-  { image: '/jouets/tri-couleurs.jpg', nom: 'Le tri des couleurs' },
+  { image: '/jouets/labyrinthe.webp', nom: 'Le labyrinthe' },
+  { image: '/jouets/cubes-puzzle.png', nom: 'Les cubes-puzzle' },
+  { image: '/jouets/puzzle-animaux.png', nom: 'Le puzzle des animaux' },
 ];
 
 /** Arche où les jeux se succèdent en fondu, toutes les 3 secondes */
@@ -101,17 +99,16 @@ export default function Presentation({ store, onEntrer, connecte }: { store: Sto
             <div className="vt-arche-image"><img src="/jouets/cartons.jpg" alt="Des cartons usagés" /></div>
             <figcaption><span className="vt-arche-etiquette">Avant</span><strong>Des cartons usagés</strong></figcaption>
           </figure>
-          {/* Flèche courbe en pointillés, des cartons vers le jeu */}
-          <svg className="vt-duo-fleche" viewBox="0 0 140 70" aria-hidden="true">
-            <path className="trait" d="M8 60 C 38 4, 96 2, 126 36" />
-            <path d="M113 36 L127 38 L126 24" />
-          </svg>
+          {/* Flèche discrète entre l'avant et l'après */}
+          <span className="vt-duo-fleche" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+          </span>
           <JeuQuiChange />
         </div>
       </section>
 
       {/* Le constat et la réponse */}
-      <section className="vt-section vt-intro" id="pourquoi">
+      <section className="vt-section vt-intro vt-bande" id="pourquoi">
         <div className="vt-intro-grille">
           <div className="vt-intro-texte">
             <span className="vt-surtitre">Pourquoi</span>
@@ -124,15 +121,15 @@ export default function Presentation({ store, onEntrer, connecte }: { store: Sto
             </div>
           </div>
           <div className="vt-intro-mosaique" aria-hidden="true">
-            <img src="/jouets/puzzle-animaux.jpg" alt="" />
-            <img src="/jouets/tri-couleurs.jpg" alt="" />
-            <img src="/jouets/carton-perfore.jpg" alt="" />
+            <img src="/jouets/puzzle-animaux.png" alt="" />
+            <img src="/jouets/labyrinthe.webp" alt="" />
+            <img src="/jouets/cubes-puzzle.png" alt="" />
           </div>
         </div>
       </section>
 
       {/* Le parcours */}
-      <section className="vt-section" id="parcours">
+      <section className="vt-section vt-bande" id="parcours">
         <span className="vt-surtitre">Comment</span>
         <h2>Le parcours</h2>
         <ol className="vt-etapes">
@@ -157,9 +154,9 @@ export default function Presentation({ store, onEntrer, connecte }: { store: Sto
           <h2>Des ateliers près de chez soi</h2>
           <p>Un atelier par mois et par âge, dans votre quartier.</p>
           <ul className="vt-types">
-            <li><IconeStructure type="creche" taille={20} couleur="#1CABE2" /> Crèches</li>
-            <li><IconeStructure type="ecole_prescolaire" taille={20} couleur="#2E86DE" /> Écoles préscolaires</li>
-            <li><IconeStructure type="centre_social" taille={20} couleur="#2E9E4F" /> Centres sociaux</li>
+            <li><IconeStructure type="creche" taille={20} couleur="#E8320F" /> Crèches</li>
+            <li><IconeStructure type="ecole_prescolaire" taille={20} couleur="#0A7A22" /> Écoles préscolaires</li>
+            <li><IconeStructure type="centre_social" taille={20} couleur="#0A7A22" /> Centres sociaux</li>
           </ul>
         </div>
       </section>
@@ -184,13 +181,13 @@ export default function Presentation({ store, onEntrer, connecte }: { store: Sto
       </section>
 
       {/* Appel final */}
-      <section className="vt-fin">
+      <section className="vt-fin vt-bande">
         <h2>De la naissance au préscolaire, par le jeu.</h2>
         <button className="btn btn-principal btn-large vt-cta" onClick={onEntrer}>{cta}</button>
       </section>
 
       {/* Pied de page sobre : marque et liens, puis mentions */}
-      <footer className="vt-pied">
+      <footer className="vt-pied vt-bande">
         <div className="vt-pied-haut">
           <div className="vt-pied-marque">
             <LogoComplet hauteur={52} />

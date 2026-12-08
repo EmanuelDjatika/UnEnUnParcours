@@ -11,6 +11,7 @@ import Jeux from './pages/Jeux';
 import TableauDeBord from './pages/TableauDeBord';
 import ListeEnfants from './components/ListeEnfants';
 import LogoEnfant from './components/LogoEnfant';
+import Picto from './components/Picto';
 
 /*
   Trois espaces, chacun avec ses chemins :
@@ -88,43 +89,80 @@ export default function App() {
   }
   if (!compte) return null;
 
-  const accueil = ACCUEIL[compte.role];
-  const surAccueil = cible === '/admin' || cible === '/mairie';
   const base = compte.role === 'admin' ? '/admin' : '/mairie';
 
+  // Menu de l'espace : chemin, libellé, pictogramme
+  const MENU: Record<Role, { chemin: string; libelle: string; picto: string }[]> = {
+    admin: [
+      { chemin: '/admin', libelle: 'Aperçu', picto: 'maison' },
+      { chemin: '/admin/enfants', libelle: 'Enfants', picto: 'groupe' },
+      { chemin: '/admin/prescolaire', libelle: 'Préscolaire', picto: 'livre' },
+      { chemin: '/admin/structures', libelle: 'Structures', picto: 'cubes' },
+    ],
+    mairie: [
+      { chemin: '/mairie', libelle: 'Aperçu', picto: 'maison' },
+      { chemin: '/mairie/enregistrer', libelle: 'Enregistrer', picto: 'crayon' },
+      { chemin: '/mairie/enfants', libelle: 'Enfants', picto: 'groupe' },
+      { chemin: '/mairie/prescolaire', libelle: 'Préscolaire', picto: 'livre' },
+    ],
+    structure: [
+      { chemin: '/structure', libelle: 'Familles', picto: 'groupe' },
+      { chemin: '/structure/jeux', libelle: 'Jeux', picto: 'des' },
+    ],
+  };
+  const menu = MENU[compte.role];
+  const pageActive = menu.find((m) => m.chemin === cible);
+  const ESPACE: Record<Role, string> = { admin: 'Administration', mairie: 'Mairie', structure: 'Structure' };
+  const initiales = compte.nom.split(/\s+/).filter((m) => m.length > 2).slice(0, 2).map((m) => m[0].toUpperCase()).join('');
+  const deconnexion = () => { const r = compte.role; deconnecter(); aller(`${ACCUEIL[r]}/connexion`); };
+
   return (
-    <div className={`app ${surAccueil ? '' : 'fond-blanc'}`}>
-      {/* Barre du compte : logo (retour à l'accueil de l'espace), nom, déconnexion */}
-      <div className="barre-compte non-imprime">
-        <button className="bc-logo" onClick={() => aller(accueil)} title="Accueil de mon espace">
-          <LogoEnfant taille={40} />
-          <span>{compte.nom}</span>
+    <div className="shell">
+      {/* Barre latérale (en bas de l'écran sur mobile) */}
+      <aside className="sb non-imprime">
+        <button className="sb-marque" onClick={() => aller('/')} title="Page de présentation">
+          <LogoEnfant taille={36} />
+          <span><strong>Un enfant,</strong><small>un parcours d'éveil</small></span>
         </button>
-        {/* Navigation de l'espace structure */}
-        {compte.role === 'structure' && (
-          <nav className="bc-nav" aria-label="Espace structure">
-            <button className={cible === '/structure' ? 'actif' : ''} onClick={() => aller('/structure')}>Familles</button>
-            <button className={cible === '/structure/jeux' ? 'actif' : ''} onClick={() => aller('/structure/jeux')}>Jeux</button>
-          </nav>
-        )}
-        <button className="bc-deco" onClick={() => { const r = compte.role; deconnecter(); aller(`${ACCUEIL[r]}/connexion`); }}>Se déconnecter</button>
-      </div>
+        <p className="sb-section">{ESPACE[compte.role]}</p>
+        <nav className="sb-nav" aria-label="Menu">
+          {menu.map((m) => (
+            <button key={m.chemin} className={m.chemin === cible ? 'actif' : ''} aria-current={m.chemin === cible ? 'page' : undefined} onClick={() => aller(m.chemin)}>
+              <Picto nom={m.picto} taille={20} /><span>{m.libelle}</span>
+            </button>
+          ))}
+        </nav>
+        <div className="sb-compte">
+          <span className="sb-avatar" aria-hidden="true">{initiales || '•'}</span>
+          <span className="sb-nom"><strong>{compte.nom}</strong><small>{ESPACE[compte.role]}</small></span>
+          <button className="sb-deco" onClick={deconnexion} title="Se déconnecter" aria-label="Se déconnecter">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10" /></svg>
+          </button>
+        </div>
+      </aside>
 
-      {/* Bandeau illustré sur l'accueil de l'administration et de la mairie */}
-      {surAccueil && (
-        <header className="hero non-imprime">
-          <div className="hero-texte">
-            <span className="hero-etiquette">{compte.nom}</span>
-            <h1>Un enfant,<br />un parcours d'éveil</h1>
-            <p>De la naissance au préscolaire, par le jeu</p>
-            {/* Administration : accès aux structures et ateliers depuis le bandeau */}
-            {compte.role === 'admin' && <button className="tdb-secondaire hero-bouton" onClick={() => aller('/admin/structures')}>Structures et ateliers ›</button>}
+      <div className="shell-corps">
+        {/* Barre du haut : fil d'Ariane et titre de la page */}
+        <header className="tb non-imprime">
+          <div>
+            <p className="tb-fil">{compte.nom}<span>›</span>{pageActive?.libelle ?? ''}</p>
+            <h1 className="tb-titre">{pageActive?.libelle ?? ''}</h1>
           </div>
-          <img className="hero-image" src="/eveil-hero.png" alt="Une maman et son enfant jouent avec un tuyau à balle fabriqué en carton" />
+          <div className="tb-droite">
+            <span className="tb-date">{new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}</span>
+            {compte.role === 'mairie' && cible !== '/mairie/enregistrer' && (
+              <button className="tb-action" onClick={() => aller('/mairie/enregistrer')}>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>
+                Enregistrer un enfant
+              </button>
+            )}
+            <button className="tb-deco-mobile" onClick={deconnexion} aria-label="Se déconnecter">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10" /></svg>
+            </button>
+          </div>
         </header>
-      )}
 
-      <main>
+      <main className="shell-contenu">
         {/* Administration : tout voir, sans enregistrer */}
         {cible === '/admin' && (
           <TableauDeBord store={store} peutInviter onStructures={() => aller('/admin/structures')}
@@ -151,6 +189,7 @@ export default function App() {
         {cible === '/structure' && <Structures store={store} structureFixe={compte.structureId} />}
         {cible === '/structure/jeux' && <Jeux store={store} />}
       </main>
+      </div>
     </div>
   );
 }

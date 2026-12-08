@@ -35,7 +35,7 @@ export const DOMAINES: Domaine[] = [
     icone: <svg viewBox="0 0 24 24"><path {...trait} d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z" /></svg>,
   },
   {
-    id: 'moteur', nom: 'Mouvement et corps', couleur: '#2E9E4F', fond: '#E0F3E6',
+    id: 'moteur', nom: 'Mouvement et corps', couleur: '#0A7A22', fond: '#E0F3E6',
     icone: <svg viewBox="0 0 24 24"><circle {...trait} cx="12" cy="4.5" r="2" /><path {...trait} d="M6 9.5l6 1.5 6-1.5M12 11v4.5M12 15.5 8.5 21M12 15.5l3.5 5.5" /></svg>,
   },
 ];
@@ -239,10 +239,10 @@ export interface Stimulation {
 const s = (titre: string, detail: string, picto: string, couleur: string, fond: string): Stimulation =>
   ({ titre, detail, picto, couleur, fond });
 
-const C_ORANGE = ['#1CABE2', '#E6F6FC'] as const;
+const C_ORANGE = ['#E8320F', '#FDE8E3'] as const;
 const C_VIOLET = ['#7B5CD6', '#ECE6FA'] as const;
-const C_BLEU = ['#2E86DE', '#E6F1FC'] as const;
-const C_VERT = ['#2E9E4F', '#E0F3E6'] as const;
+const C_BLEU = ['#0A7A22', '#E0F2E4'] as const;
+const C_VERT = ['#0A7A22', '#E0F3E6'] as const;
 const C_ROSE = ['#D9417A', '#FBE4EC'] as const;
 const C_CORAIL = ['#E05A47', '#FBE5E1'] as const;
 

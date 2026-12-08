@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Store } from '../store/useStore';
 import type { Enfant } from '../types';
+import Picto from '../components/Picto';
 import GraphiqueBarres from '../components/GraphiqueBarres';
 import FiltrePastille from '../components/FiltrePastille';
 import type { Barre } from '../components/GraphiqueBarres';
@@ -108,15 +109,15 @@ export default function TableauDeBord({ store, onEnregistrer, onStructures, onEn
   const moinsDunAn = enfants.filter((e) => trancheA(e.dateNaissance, auj) === 0).length;
 
   const tuiles = villeFixe ? [
-    { valeur: enfants.length, libelle: 'Enfants enregistrés', detail: `${filles} filles · ${enfants.length - filles} garçons`, couleur: 'var(--texte)', action: () => onEnfants(false) },
-    { valeur: ceMois, libelle: 'Enregistrés ce mois-ci', detail: auj.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }), couleur: 'var(--texte)', action: undefined },
-    { valeur: moinsDunAn, libelle: 'Nourrissons (0-1 an)', detail: 'Nés dans les 12 derniers mois', couleur: 'var(--texte)', action: undefined },
-    { valeur: new Set(enfants.map((e) => e.quartierId)).size, libelle: 'Quartiers couverts', detail: 'Avec au moins un enfant enregistré', couleur: 'var(--texte)', action: undefined },
+    { valeur: enfants.length, picto: 'groupe', libelle: 'Enfants enregistrés', detail: `${filles} filles · ${enfants.length - filles} garçons`, couleur: 'var(--texte)', action: () => onEnfants(false) },
+    { valeur: ceMois, picto: 'crayon', libelle: 'Enregistrés ce mois-ci', detail: auj.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }), couleur: 'var(--texte)', action: undefined },
+    { valeur: moinsDunAn, picto: 'coeur', libelle: 'Nourrissons (0-1 an)', detail: 'Nés dans les 12 derniers mois', couleur: 'var(--texte)', action: undefined },
+    { valeur: new Set(enfants.map((e) => e.quartierId)).size, picto: 'maison', libelle: 'Quartiers couverts', detail: 'Avec au moins un enfant enregistré', couleur: 'var(--texte)', action: undefined },
   ] : [
-    { valeur: enfants.length, libelle: 'Enfants enregistrés', detail: `${filles} filles · ${enfants.length - filles} garçons`, couleur: 'var(--texte)', action: () => onEnfants(false) },
-    { valeur: `${global.pct}%`, libelle: 'Participation aux ateliers', detail: `${global.venus} venus sur ${global.suivis} familles contactées`, couleur: 'var(--texte)', action: onStructures },
-    { valeur: prescolaire, libelle: 'À orienter vers le préscolaire', detail: 'Enfants de 3 ans et plus', couleur: 'var(--texte)', action: () => onEnfants(true) },
-    { valeur: structuresVues.length, libelle: 'Structures partenaires', detail: resumeTypes(structuresVues), couleur: 'var(--texte)', action: onStructures },
+    { valeur: enfants.length, picto: 'groupe', libelle: 'Enfants enregistrés', detail: `${filles} filles · ${enfants.length - filles} garçons`, couleur: 'var(--texte)', action: () => onEnfants(false) },
+    { valeur: `${global.pct}%`, picto: 'mains', libelle: 'Participation aux ateliers', detail: `${global.venus} venus sur ${global.suivis} familles contactées`, couleur: 'var(--texte)', action: onStructures },
+    { valeur: prescolaire, picto: 'livre', libelle: 'À orienter vers le préscolaire', detail: 'Enfants de 3 ans et plus', couleur: 'var(--texte)', action: () => onEnfants(true) },
+    { valeur: structuresVues.length, picto: 'cubes', libelle: 'Structures partenaires', detail: resumeTypes(structuresVues), couleur: 'var(--texte)', action: onStructures },
   ];
 
   return (
@@ -188,6 +189,7 @@ export default function TableauDeBord({ store, onEnregistrer, onStructures, onEn
       <div className="tdb-tuiles">
         {tuiles.map((t) => (
           <button key={t.libelle} className="tdb-tuile" onClick={t.action} disabled={!t.action}>
+            <span className="tdb-icone" aria-hidden="true"><Picto nom={t.picto} taille={20} /></span>
             {t.action && <span className="tdb-fleche" aria-hidden="true">›</span>}
             <span className="tdb-libelle">{t.libelle}</span>
             <strong style={{ color: t.couleur }}>{t.valeur}</strong>

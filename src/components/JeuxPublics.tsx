@@ -19,7 +19,7 @@ export default function JeuxPublics({ store: _store }: { store: Store }) {
   const [tranche, setTranche] = useState<TrancheId>(0);
 
   return (
-    <section className="vt-section vt-jeux-publics" id="jeux">
+    <section className="vt-section vt-jeux-publics vt-bande" id="jeux">
       <div className="vt-jeux-entete">
         <div>
           <span className="vt-surtitre">À la maison</span>

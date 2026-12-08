@@ -16,17 +16,17 @@ const trait = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLi
 export const COMPETENCES: Competence[] = [
   {
     id: 'motricite_fine', nom: 'Motricité', description: 'Saisir, pincer, lâcher avec les doigts',
-    couleur: '#1CABE2', fond: '#E6F6FC',
+    couleur: '#E8320F', fond: '#FDE8E3',
     icone: <svg viewBox="0 0 24 24"><path {...trait} d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11m0-1V4.5a1.5 1.5 0 0 1 3 0V11m0-5.5a1.5 1.5 0 0 1 3 0V12m0-3.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.5a6 6 0 0 1-4.6-2.2L4.3 15.6a1.6 1.6 0 0 1 2.4-2.1L8 15" /></svg>,
   },
   {
     id: 'coordination', nom: 'Coordination œil-main', description: 'Accorder le regard et le mouvement des mains',
-    couleur: '#2E86DE', fond: '#E1EEFB',
+    couleur: '#0A7A22', fond: '#E0F2E4',
     icone: <svg viewBox="0 0 24 24"><path {...trait} d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z" /><circle {...trait} cx="12" cy="12" r="3" /></svg>,
   },
   {
     id: 'motricite_globale', nom: 'Motricité globale', description: 'Bouger, se tenir, garder l’équilibre',
-    couleur: '#2E9E4F', fond: '#E0F3E6',
+    couleur: '#0A7A22', fond: '#E0F3E6',
     icone: <svg viewBox="0 0 24 24"><circle {...trait} cx="12" cy="4.5" r="2" /><path {...trait} d="M6 9.5l6 1.5 6-1.5M12 11v4.5M12 15.5 8.5 21M12 15.5l3.5 5.5" /></svg>,
   },
   {
